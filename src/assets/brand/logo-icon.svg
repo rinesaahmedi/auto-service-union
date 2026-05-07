@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Auto Service Union Icon</title>
+  <desc id="desc">A gear with crossed repair tools in the Auto Service Union blue, graphite, and light palette.</desc>
+  <defs>
+    <linearGradient id="blue" x1="90" y1="60" x2="430" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.22 0 0 0 0 0.74 0 0 0 0 0.97 0 0 0 0.5 0" />
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M248 76h48l10 42a148 148 0 0 1 36 15l37-23 34 34-23 37a148 148 0 0 1 15 36l42 10v48l-42 10a148 148 0 0 1-15 36l23 37-34 34-37-23a148 148 0 0 1-36 15l-10 42h-48l-10-42a148 148 0 0 1-36-15l-37 23-34-34 23-37a148 148 0 0 1-15-36l-42-10v-48l42-10a148 148 0 0 1 15-36l-23-37 34-34 37 23a148 148 0 0 1 36-15z"
+      stroke="#94A3B8"
+      stroke-width="24"
+    />
+    <circle cx="272" cy="251" r="86" stroke="#94A3B8" stroke-width="20" />
+    <path
+      d="M116 406 332 190"
+      stroke="#F8FAFC"
+      stroke-width="42"
+      filter="url(#glow)"
+    />
+    <path
+      d="M96 386c-26-5-52 3-70 21l-4 4 42 42 4-4c18-18 26-44 21-70M308 174c26 5 52-3 70-21l4-4-42-42-4 4c-18 18-26 44-21 70"
+      stroke="#F8FAFC"
+      stroke-width="42"
+    />
+    <path d="M145 80 429 364" stroke="url(#blue)" stroke-width="44" filter="url(#glow)" />
+    <path d="M107 91c21-23 49-39 80-44M123 123c19-17 42-29 68-34M144 154c15-10 32-18 50-22" stroke="url(#blue)" stroke-width="22" />
+  </g>
+</svg>
