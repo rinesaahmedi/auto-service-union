@@ -28,7 +28,7 @@ export default function Logo({ compact = false, variant = "horizontal", classNam
       <img
         src={logoHorizontal}
         alt="Auto Service Union"
-        className="h-11 w-auto max-w-[180px] object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.22)] transition duration-300 group-hover:drop-shadow-[0_0_24px_rgba(56,189,248,0.42)] sm:h-12 sm:max-w-[220px]"
+        className="h-12 w-auto max-w-[200px] object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.22)] transition duration-300 group-hover:drop-shadow-[0_0_24px_rgba(56,189,248,0.42)] sm:h-14 sm:max-w-[245px]"
       />
     </a>
   );

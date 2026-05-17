@@ -1,20 +1,46 @@
 import { motion } from "framer-motion";
 import { services } from "../../data/siteData";
-import { sectionReveal, smoothEase, staggerContainer } from "../../lib/motion";
+import { sectionReveal, smoothEase } from "../../lib/motion";
 import AnimatedSection from "../motion/AnimatedSection";
 import SectionHeader from "../ui/SectionHeader";
 
 const serviceReveal = {
   hidden: (align) => ({
     opacity: 0,
-    x: align === "right" ? 72 : -72,
-    filter: "blur(10px)",
+    x: align === "right" ? 56 : -56,
+    y: 18,
+    filter: "blur(12px)",
   }),
   visible: {
     opacity: 1,
     x: 0,
+    y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.82, ease: smoothEase },
+    transition: {
+      duration: 0.95,
+      ease: smoothEase,
+      staggerChildren: 0.12,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const iconReveal = {
+  hidden: { opacity: 0, scale: 0.88, filter: "blur(10px)" },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.7, ease: smoothEase },
+  },
+};
+
+const accentReveal = {
+  hidden: { scaleX: 0, opacity: 0 },
+  visible: {
+    scaleX: 1,
+    opacity: 0.72,
+    transition: { duration: 0.72, ease: smoothEase, delay: 0.24 },
   },
 };
 
@@ -40,16 +66,22 @@ export default function Services() {
           viewport={{ once: true, amount: 0.16 }}
           className="relative mt-12 sm:mt-16 lg:mt-20"
         >
-          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-union-electric/35 to-transparent md:block" />
-          <div className="absolute left-1/2 top-20 hidden h-72 w-16 -translate-x-1/2 rounded-full bg-union-electric/10 blur-3xl md:block" />
-
           <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-            className="space-y-10 sm:space-y-12 lg:space-y-16"
-          >
+            initial={{ opacity: 0, scaleY: 0.82 }}
+            whileInView={{ opacity: 1, scaleY: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.2, ease: smoothEase }}
+            className="absolute left-1/2 top-0 hidden h-full w-px origin-top -translate-x-1/2 bg-gradient-to-b from-transparent via-union-electric/35 to-transparent md:block"
+          />
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.1, ease: smoothEase, delay: 0.15 }}
+            className="absolute left-1/2 top-20 hidden h-72 w-16 -translate-x-1/2 rounded-full bg-union-electric/10 blur-3xl md:block"
+          />
+
+          <div className="space-y-10 sm:space-y-12 lg:space-y-16">
             {services.map(({ title, description, icon: Icon }, index) => {
               const align = index % 2 === 0 ? "left" : "right";
               const isRight = align === "right";
@@ -59,6 +91,9 @@ export default function Services() {
                   key={title}
                   custom={align}
                   variants={serviceReveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.25 }}
                   className={`relative flex ${
                     isRight ? "md:justify-end" : "md:justify-start"
                   }`}
@@ -80,16 +115,20 @@ export default function Services() {
                       }`}
                     >
                       <motion.div
-                        animate={{ y: [0, -7, 0] }}
+                        variants={iconReveal}
+                        animate={{ y: [0, -5, 0] }}
                         transition={{
-                          duration: 4.2,
+                          duration: 4.8,
                           repeat: Infinity,
                           ease: "easeInOut",
                           delay: index * 0.12,
                         }}
                         className="relative grid h-16 w-16 shrink-0 place-items-center rounded-[8px] border border-union-electric/30 bg-union-electric/10 text-union-electric shadow-glow"
                       >
-                        <div className="absolute inset-0 rounded-[8px] bg-union-electric/15 blur-xl transition duration-300 group-hover:bg-union-electric/25" />
+                        <motion.div
+                          variants={iconReveal}
+                          className="absolute inset-0 rounded-[8px] bg-union-electric/15 blur-xl transition duration-300 group-hover:bg-union-electric/25"
+                        />
                         <Icon className="relative z-10" size={28} />
                       </motion.div>
 
@@ -103,8 +142,9 @@ export default function Services() {
                         <p className="mt-4 max-w-none text-base leading-8 text-union-muted sm:text-lg">
                           {description}
                         </p>
-                        <span
-                          className={`mt-6 block h-px w-24 bg-gradient-to-r from-union-electric to-transparent opacity-70 shadow-glow ${
+                        <motion.span
+                          variants={accentReveal}
+                          className={`mt-6 block h-px w-24 origin-left bg-gradient-to-r from-union-electric to-transparent shadow-glow ${
                             isRight ? "md:ml-auto md:bg-gradient-to-l" : ""
                           }`}
                         />
@@ -114,7 +154,7 @@ export default function Services() {
                 </motion.article>
               );
             })}
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </AnimatedSection>
