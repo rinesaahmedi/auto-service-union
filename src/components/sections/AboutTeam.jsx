@@ -13,57 +13,62 @@ export default function AboutTeam() {
     >
       <div className="absolute left-0 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-union-blue/10 blur-3xl" />
       <div className="absolute right-0 top-14 h-64 w-64 rounded-full bg-union-electric/10 blur-3xl" />
+      <div className="absolute inset-x-0 top-0 h-px blue-line opacity-35" />
 
       <div className="section-container relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <SectionHeader
-            align="left"
-            eyebrow="About the Team"
-            title="Three Specialists. One Union."
-            text="Auto Service Union was built by three young professionals with different career paths, united by one mission: to provide honest, modern, and reliable auto service in Kosovo."
-            className="mx-0"
-          />
+        <SectionHeader
+          title="Ekipi Pas Auto Service Union"
+          text="Tre profesionistë të rinj, me eksperiencë dhe pasion për automjetet moderne."
+        />
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.18 }}
-            className="grid gap-4 md:grid-cols-3 lg:grid-cols-1"
-          >
-            {teamMembers.map(({ name, specialty, description, experience, icon: Icon }) => (
-              <MotionCard
-                key={specialty}
-                className="group relative overflow-hidden p-5"
-              >
-                <div className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-union-electric to-transparent" />
-                  <div className="absolute bottom-0 right-0 h-24 w-24 rounded-full bg-union-electric/15 blur-2xl" />
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.16 }}
+          className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+        >
+          {teamMembers.map(({ name, role, description, specialty, icon: Icon, photo }) => (
+            <MotionCard
+              key={name}
+              className="group relative min-h-[540px] overflow-hidden p-0"
+            >
+              <div className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
+                <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-union-electric to-transparent" />
+                <div className="absolute -bottom-16 right-0 h-44 w-44 rounded-full bg-union-electric/15 blur-3xl" />
+              </div>
+
+              <div className="relative h-72 overflow-hidden rounded-t-[8px] border-b border-union-electric/20 bg-gradient-to-br from-union-blue/20 via-white/[0.04] to-black/30">
+                <div className="absolute inset-0 grid-mask opacity-35" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-union-panel to-transparent" />
+                <div className="absolute left-6 top-6 rounded-[8px] border border-union-electric/25 bg-union-electric/10 px-3 py-1 text-xs font-black uppercase text-union-electric shadow-glow">
+                  {photo}
                 </div>
-                <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-                  <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-[8px] border border-blue-400/30 bg-black/25">
-                    <div className="absolute inset-2 rounded-[6px] bg-union-electric/10 blur-md" />
-                    <Icon className="relative text-union-electric" size={30} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-sm font-bold uppercase text-union-muted">
-                        {name}
-                      </p>
-                      <span className="rounded-[8px] border border-union-electric/25 bg-union-electric/10 px-3 py-1 text-xs font-bold text-union-electric">
-                        {experience}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-2xl font-black text-union-text">
-                      {specialty}
-                    </h3>
-                    <p className="mt-3 leading-7 text-union-muted">{description}</p>
+                <div className="absolute inset-0 grid place-items-center">
+                  <div className="relative grid h-28 w-28 place-items-center rounded-[8px] border border-union-electric/30 bg-black/30 text-union-electric shadow-glow">
+                    <div className="absolute inset-4 rounded-[8px] bg-union-electric/15 blur-xl" />
+                    <Icon className="relative z-10" size={42} />
                   </div>
                 </div>
-              </MotionCard>
-            ))}
-          </motion.div>
-        </div>
+              </div>
+
+              <div className="relative z-10 flex min-h-[268px] flex-col p-6 sm:p-7">
+                <span className="w-fit rounded-[8px] border border-union-electric/25 bg-union-electric/10 px-3 py-1 text-xs font-black uppercase text-union-electric">
+                  {specialty}
+                </span>
+                <h3 className="mt-5 text-2xl font-black text-union-text">
+                  {name}
+                </h3>
+                <p className="mt-2 text-sm font-bold uppercase text-union-muted">
+                  {role}
+                </p>
+                <p className="mt-5 leading-7 text-union-muted">
+                  {description}
+                </p>
+              </div>
+            </MotionCard>
+          ))}
+        </motion.div>
       </div>
     </AnimatedSection>
   );

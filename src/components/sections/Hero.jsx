@@ -1,46 +1,42 @@
 import { motion } from "framer-motion";
-import { Activity, Car, Cpu, Gauge, ScanLine, ShieldCheck, Wrench } from "lucide-react";
-import { diagnosticSignals, heroBadges, heroMetrics } from "../../data/siteData";
-import { heroContainer, heroItem, heroVisual, staggerContainer } from "../../lib/motion";
-import MotionCard from "../motion/MotionCard";
+import { Activity, Car, Cpu, Gauge, Phone, ShieldCheck, Wrench } from "lucide-react";
+import { diagnosticSignals } from "../../data/siteData";
+import { heroContainer, heroItem, heroVisual } from "../../lib/motion";
 import Button from "../ui/Button";
+
+const phoneNumbers = ["049-555-241", "049-798-085", "049-684-811"];
 
 function DiagnosticsVisual() {
   return (
     <motion.div
       variants={heroVisual}
-      className="relative mx-auto aspect-square w-full max-w-[520px] lg:ml-auto"
+      className="relative mx-auto aspect-square w-full max-w-[430px] opacity-90 lg:ml-auto"
     >
       <motion.div
-        className="hero-orbit absolute inset-0 rounded-full opacity-70 blur-[1px]"
+        className="hero-orbit absolute inset-0 rounded-full opacity-45 blur-[1px]"
         animate={{ rotate: 360 }}
-        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
-        className="absolute inset-[7%] rounded-full border border-union-electric/30"
+        className="absolute inset-[8%] rounded-full border border-union-electric/20"
         animate={{ rotate: -360 }}
-        transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-      />
-      <motion.div
-        className="absolute inset-[15%] rounded-full border border-dashed border-blue-400/35"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
       />
 
-      <div className="glass-panel absolute inset-[18%] overflow-hidden rounded-[8px] p-5 sm:p-7">
+      <div className="glass-panel absolute inset-[17%] overflow-hidden rounded-[8px] p-5 sm:p-6">
         <motion.div
-          className="scanline absolute left-0 right-0 top-0 h-16"
-          animate={{ y: ["-5rem", "23rem"] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+          className="scanline absolute left-0 right-0 top-0 h-12 opacity-55"
+          animate={{ y: ["-4rem", "20rem"] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className="relative z-10 flex h-full flex-col justify-between">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase text-union-electric">
-                Union Scan
+                Auto Service Union
               </p>
-              <h3 className="mt-3 text-2xl font-black uppercase text-union-text sm:text-3xl">
-                ECU Core
+              <h3 className="mt-3 text-2xl font-black text-union-text sm:text-3xl">
+                ECU Scan
               </h3>
             </div>
             <div className="grid h-12 w-12 place-items-center rounded-[8px] border border-union-electric/35 bg-union-electric/10 text-union-electric shadow-glow">
@@ -50,41 +46,40 @@ function DiagnosticsVisual() {
 
           <div className="relative mx-auto grid h-32 w-52 place-items-center sm:h-40 sm:w-64">
             <motion.div
-              className="absolute inset-x-4 top-1/2 h-14 -translate-y-1/2 rounded-full border border-union-electric/35 bg-blue-500/10 shadow-glow"
-              animate={{ boxShadow: ["0 0 20px rgba(56,189,248,0.2)", "0 0 46px rgba(56,189,248,0.42)", "0 0 20px rgba(56,189,248,0.2)"] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-x-6 top-1/2 h-12 -translate-y-1/2 rounded-full border border-union-electric/25 bg-blue-500/10 shadow-glow"
+              animate={{ boxShadow: ["0 0 18px rgba(56,189,248,0.18)", "0 0 34px rgba(56,189,248,0.32)", "0 0 18px rgba(56,189,248,0.18)"] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
             />
-            <Car className="relative z-10 h-20 w-20 text-union-electric sm:h-24 sm:w-24" />
+            <Car className="relative z-10 h-16 w-16 text-union-electric sm:h-20 sm:w-20" />
             <motion.div
-              className="absolute bottom-3 h-px w-full blue-line"
-              animate={{ scaleX: [0.28, 1, 0.28], opacity: [0.25, 0.9, 0.25] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-4 h-px w-4/5 blue-line"
+              animate={{ scaleX: [0.36, 1, 0.36], opacity: [0.22, 0.72, 0.22] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {diagnosticSignals.map(({ label, icon: Icon, value }) => (
+          <div className="grid gap-2 sm:grid-cols-3">
+            {diagnosticSignals.slice(0, 3).map(({ label, icon: Icon, value }) => (
               <div
                 key={label}
-                className="rounded-[8px] border border-blue-400/20 bg-black/20 p-3"
+                className="rounded-[8px] border border-blue-400/15 bg-black/15 p-2.5"
               >
                 <div className="flex items-center gap-2 text-union-electric">
-                  <Icon size={15} />
+                  <Icon size={14} />
                   <span className="text-[10px] font-bold uppercase">
                     {label}
                   </span>
                 </div>
-                <p className="mt-2 text-lg font-black text-union-text">{value}</p>
+                <p className="mt-2 text-base font-black text-union-text">{value}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <FloatingBadge className="left-0 top-[16%]" icon={Activity} label="Live Data" />
-      <FloatingBadge className="right-0 top-[8%]" icon={Gauge} label="Precision" delay={0.3} />
-      <FloatingBadge className="bottom-[14%] left-[2%]" icon={Wrench} label="Repair Lab" delay={0.6} />
-      <FloatingBadge className="bottom-[6%] right-[4%]" icon={ScanLine} label="Deep Scan" delay={0.9} />
+      <FloatingBadge className="left-0 top-[18%]" icon={Activity} label="Live Data" />
+      <FloatingBadge className="right-0 top-[10%]" icon={Gauge} label="Precizion" delay={0.3} />
+      <FloatingBadge className="bottom-[10%] left-[5%]" icon={Wrench} label="Servis" delay={0.6} />
     </motion.div>
   );
 }
@@ -122,73 +117,64 @@ export default function Hero() {
               className="inline-flex items-center gap-3 rounded-[8px] border border-union-electric/30 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase text-union-electric shadow-glow"
             >
               <ShieldCheck size={16} />
-              Premium garage and diagnostics lab
+              SERVIS MODERN I AUTOMJETEVE NË KOSOVË
             </motion.div>
 
             <motion.h1
               variants={heroItem}
-              className="mt-7 text-balance text-5xl font-black leading-[0.96] text-union-text sm:text-6xl lg:text-7xl xl:text-8xl"
+              className="mt-7 text-balance text-5xl font-black leading-[1.02] text-union-text sm:text-6xl lg:text-7xl"
             >
-              Modern Auto Service & Diagnostics in Kosovo
+              Auto Service Union
             </motion.h1>
 
             <motion.p
               variants={heroItem}
               className="mt-7 max-w-2xl text-lg leading-8 text-union-muted sm:text-xl"
             >
-              Three young specialists united by experience, precision, and
-              passion for modern vehicles.
+              Servis profesional për diagnostifikim, riparime mekanike dhe
+              mirëmbajtje të plotë të automjetit tuaj.
+            </motion.p>
+
+            <motion.p
+              variants={heroItem}
+              className="mt-4 max-w-2xl text-base leading-7 text-union-muted"
+            >
+              Eksperiencë, precizitet dhe pajisje moderne për çdo lloj problemi
+              të automjetit.
             </motion.p>
 
             <motion.div
               variants={heroItem}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
-              <Button href="#contact">Book Appointment</Button>
+              <Button href="#contact">Rezervo Termin</Button>
               <Button href="#services" variant="secondary">
-                View Services
+                Shiko Shërbimet
               </Button>
             </motion.div>
 
             <motion.div
-              variants={staggerContainer}
-              className="mt-9 grid gap-3 sm:grid-cols-2"
+              variants={heroContainer}
+              className="mt-8 grid gap-3 sm:grid-cols-3"
             >
-              {heroBadges.map(({ label, icon: Icon }) => (
-                <MotionCard
-                  key={label}
-                  className="group flex items-center gap-3 p-3"
+              {phoneNumbers.map((number) => (
+                <motion.a
+                  key={number}
+                  variants={heroItem}
+                  href={`tel:${number.replaceAll("-", "")}`}
+                  className="glass-panel group flex items-center gap-3 rounded-[8px] px-4 py-3 text-sm font-black text-union-text transition duration-300 hover:border-union-electric/60 hover:bg-white/[0.08]"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[8px] bg-union-electric/10 text-union-electric transition duration-300 group-hover:rotate-6 group-hover:scale-110">
-                    <Icon size={19} />
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-union-electric/10 text-union-electric transition duration-300 group-hover:scale-105">
+                    <Phone size={17} />
                   </span>
-                  <span className="text-sm font-bold text-union-text">{label}</span>
-                </MotionCard>
+                  <span>{number}</span>
+                </motion.a>
               ))}
             </motion.div>
           </motion.div>
 
           <DiagnosticsVisual />
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 0.7 }}
-          className="mt-12 grid gap-3 sm:grid-cols-3 lg:max-w-2xl"
-        >
-          {heroMetrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="rounded-[8px] border border-white/10 bg-white/[0.035] p-4"
-            >
-              <p className="text-3xl font-black text-union-electric">{metric.value}</p>
-              <p className="mt-1 text-xs font-bold uppercase text-union-muted">
-                {metric.label}
-              </p>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

@@ -18,6 +18,14 @@ import {
   Trophy,
   Wrench,
   Zap,
+  Disc3,
+  Droplets,
+  Fan,
+  FileSearch,
+  Fuel,
+  GitBranch,
+  Shield,
+  SlidersHorizontal,
 } from "lucide-react";
 
 export const navLinks = [
@@ -52,67 +60,94 @@ export const heroVisualIcons = [Car, Cpu, Bot, Sparkles, Menu];
 
 export const services = [
   {
-    title: "Computer Diagnostics",
+    title: "Ndërrimi i Vajit dhe Filterave",
     description:
-      "Advanced vehicle scanning, fault detection, sensor analysis, and electronic troubleshooting.",
+      "Servis profesional për performancë më të mirë të motorit dhe jetëgjatësi më të madhe të automjetit tuaj.",
+    icon: Droplets,
+  },
+  {
+    title: "Diagnostifikim i Avancuar Kompjuterik",
+    description:
+      "Zbulim i shpejtë dhe i saktë i çdo problemi me pajisje moderne diagnostikuese.",
     icon: Activity,
   },
   {
-    title: "Mechanical Repairs",
+    title: "Riparime të Motorit",
     description:
-      "Complete repair solutions for engines, brakes, suspension, clutch, transmission, and more.",
+      "Riparim dhe mirëmbajtje profesionale e motorit për fuqi, siguri dhe besueshmëri maksimale.",
     icon: Wrench,
   },
   {
-    title: "ECU Programming",
+    title: "Riparim i Ndrruesit Automatik të Shpejtësive",
     description:
-      "Module coding, software updates, adaptation resets, and modern vehicle system programming.",
-    icon: Cpu,
+      "Servis dhe adaptime profesionale për funksionim të qetë dhe efikas të transmisionit automatik.",
+    icon: Settings,
   },
   {
-    title: "Regular Maintenance",
+    title: "Ndërrimi i Setit të Freksionit",
     description:
-      "Oil changes, filters, inspections, and preventive care to keep your car reliable.",
-    icon: CircleGauge,
+      "Zgjidhje të sigurta dhe cilësore për transmetim të qëndrueshëm dhe komoditet gjatë vozitjes.",
+    icon: Disc3,
   },
   {
-    title: "Electrical Systems",
+    title: "Riparim i Sistemit të Injektimit",
     description:
-      "Wiring, sensors, lights, batteries, alternators, and complex electrical fault diagnosis.",
-    icon: Zap,
+      "Optimizim i performancës së motorit dhe konsum më efikas i karburantit.",
+    icon: Fuel,
   },
   {
-    title: "Performance Support",
+    title: "Ndërrimi i Frenave",
     description:
-      "Optimization, tuning support, and technical improvements for better vehicle performance.",
-    icon: Trophy,
+      "Kontroll dhe ndërrim profesional i sistemit të frenimit për siguri maksimale në rrugë.",
+    icon: Shield,
+  },
+  {
+    title: "Riparim i Sistemit të Ftohjes së Motorit",
+    description:
+      "Mirëmbajtje dhe riparim i sistemit të ftohjes për të parandaluar mbinxehjen e motorit.",
+    icon: Fan,
+  },
+  {
+    title: "Ndërrimi i Vajit në Ndrruesin e Shpejtësive",
+    description:
+      "Mirëmbajtje e rëndësishme për jetëgjatësi dhe funksionim optimal të transmisionit.",
+    icon: SlidersHorizontal,
+  },
+  {
+    title: "Ndërrimi i Rrypit Dhembëzor dhe Zingjirit të Motorit",
+    description:
+      "Servis i specializuar për mbrojtjen dhe funksionimin korrekt të motorit.",
+    icon: GitBranch,
   },
 ];
 
 export const teamMembers = [
   {
-    name: "Specialist 1",
-    specialty: "Mechanical Expert",
+    name: "Albin Ahmedi",
+    role: "Specialist i Mekanikës",
+    specialty: "Mekanikë",
     description:
-      "Focused on precise mechanical repair, drivetrain work, suspension systems, brakes, and reliable maintenance.",
-    experience: "Mechanical systems",
+      "Albin sjell eksperiencë praktike në riparime mekanike, mirëmbajtje dhe kontroll të detajuar të automjeteve. Me fokus në saktësi dhe cilësi, ai kujdeset që çdo ndërhyrje të kryhet me profesionalizëm dhe përgjegjësi.",
+    photo: "albin.jpg",
     icon: Wrench,
   },
   {
-    name: "Specialist 2",
-    specialty: "Diagnostics Expert",
+    name: "Jetmir Krasniqi",
+    role: "Specialist i Diagnostifikimit",
+    specialty: "Diagnostifikim",
     description:
-      "Specialized in reading deeper vehicle data, tracing faults, analyzing sensors, and identifying the real cause.",
-    experience: "Advanced scanning",
-    icon: RadioTower,
+      "Jetmir fokusohet në diagnostifikim kompjuterik dhe zbulim të problemeve të fshehura në sistemet moderne të automjeteve. Ai përdor pajisje diagnostikuese për të identifikuar shkakun e problemit, jo vetëm simptomat.",
+    photo: "jetmir.jpg",
+    icon: Activity,
   },
   {
-    name: "Specialist 3",
-    specialty: "Programming Expert",
+    name: "Faton Kamberi",
+    role: "Specialist i Sistemeve Elektronike",
+    specialty: "Elektronikë",
     description:
-      "Handles ECU coding, module adaptation, software resets, and modern electronic vehicle systems.",
-    experience: "ECU programming",
-    icon: DatabaseZap,
+      "Faton merret me sistemet elektronike, adaptimet dhe funksionimin e moduleve moderne të automjeteve. Qasja e tij teknike ndihmon në zgjidhjen e problemeve komplekse me precizitet dhe kujdes.",
+    photo: "faton.jpg",
+    icon: Cpu,
   },
 ];
 

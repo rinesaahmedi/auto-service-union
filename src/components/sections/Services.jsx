@@ -1,54 +1,120 @@
 import { motion } from "framer-motion";
 import { services } from "../../data/siteData";
-import { staggerContainer } from "../../lib/motion";
+import { sectionReveal, smoothEase, staggerContainer } from "../../lib/motion";
 import AnimatedSection from "../motion/AnimatedSection";
-import MotionCard from "../motion/MotionCard";
 import SectionHeader from "../ui/SectionHeader";
+
+const serviceReveal = {
+  hidden: (align) => ({
+    opacity: 0,
+    x: align === "right" ? 72 : -72,
+    filter: "blur(10px)",
+  }),
+  visible: {
+    opacity: 1,
+    x: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.82, ease: smoothEase },
+  },
+};
 
 export default function Services() {
   return (
-    <AnimatedSection id="services" className="relative py-24 sm:py-28 lg:py-32">
+    <AnimatedSection
+      id="services"
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-32"
+    >
       <div className="absolute inset-x-0 top-0 h-px blue-line opacity-40" />
+      <div className="absolute inset-x-0 top-24 h-72 bg-blue-radial opacity-30 blur-3xl" />
+
       <div className="section-container">
         <SectionHeader
-          eyebrow="Services"
-          title="Precision Service for Modern Vehicles"
-          text="From electronic fault tracing to complete mechanical repairs, every service is handled with clean process, modern tools, and a diagnostics-first mindset."
+          title="Shërbimet Profesionale"
+          text="Teknologji moderne, eksperiencë dhe precizitet për çdo automjet."
         />
 
         <motion.div
-          variants={staggerContainer}
+          variants={sectionReveal}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.16 }}
-          className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          className="relative mt-12 sm:mt-16 lg:mt-20"
         >
-          {services.map(({ title, description, icon: Icon }, index) => (
-            <MotionCard
-              key={title}
-              className="group relative min-h-[260px] overflow-hidden p-6"
-            >
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-union-electric/80 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-union-blue/10 blur-3xl transition duration-300 group-hover:bg-union-electric/20" />
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="flex items-start justify-between gap-5">
-                  <div className="grid h-14 w-14 place-items-center rounded-[8px] border border-union-electric/30 bg-union-electric/10 text-union-electric shadow-glow transition duration-300 group-hover:scale-110">
-                    <Icon size={25} />
-                  </div>
-                  <span className="text-sm font-black text-white/20">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-8 text-2xl font-black text-union-text">
-                  {title}
-                </h3>
-                <p className="mt-4 leading-7 text-union-muted">{description}</p>
-                <div className="mt-auto pt-7">
-                  <span className="inline-flex h-1 w-16 rounded-full bg-gradient-to-r from-union-blue to-union-electric shadow-glow" />
-                </div>
-              </div>
-            </MotionCard>
-          ))}
+          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-union-electric/35 to-transparent md:block" />
+          <div className="absolute left-1/2 top-20 hidden h-72 w-16 -translate-x-1/2 rounded-full bg-union-electric/10 blur-3xl md:block" />
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.08 }}
+            className="space-y-10 sm:space-y-12 lg:space-y-16"
+          >
+            {services.map(({ title, description, icon: Icon }, index) => {
+              const align = index % 2 === 0 ? "left" : "right";
+              const isRight = align === "right";
+
+              return (
+                <motion.article
+                  key={title}
+                  custom={align}
+                  variants={serviceReveal}
+                  className={`relative flex ${
+                    isRight ? "md:justify-end" : "md:justify-start"
+                  }`}
+                >
+                  <motion.div
+                    whileHover={{
+                      y: -6,
+                      transition: { duration: 0.28, ease: smoothEase },
+                    }}
+                    className={`group relative w-full max-w-full rounded-[8px] border border-transparent bg-white/[0.012] p-5 transition duration-300 hover:border-union-electric/25 hover:bg-white/[0.035] sm:p-6 md:w-[calc(100%-2rem)] lg:w-[860px] xl:w-[940px] ${
+                      isRight
+                        ? "md:ml-auto md:text-right"
+                        : "md:mr-auto"
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center gap-5 sm:gap-7 lg:gap-8 ${
+                        isRight ? "md:flex-row-reverse" : ""
+                      }`}
+                    >
+                      <motion.div
+                        animate={{ y: [0, -7, 0] }}
+                        transition={{
+                          duration: 4.2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.12,
+                        }}
+                        className="relative grid h-16 w-16 shrink-0 place-items-center rounded-[8px] border border-union-electric/30 bg-union-electric/10 text-union-electric shadow-glow"
+                      >
+                        <div className="absolute inset-0 rounded-[8px] bg-union-electric/15 blur-xl transition duration-300 group-hover:bg-union-electric/25" />
+                        <Icon className="relative z-10" size={28} />
+                      </motion.div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-black uppercase text-union-electric/80">
+                          {String(index + 1).padStart(2, "0")}
+                        </p>
+                        <h3 className="mt-3 text-2xl font-black leading-tight text-union-text sm:text-3xl">
+                          {title}
+                        </h3>
+                        <p className="mt-4 max-w-none text-base leading-8 text-union-muted sm:text-lg">
+                          {description}
+                        </p>
+                        <span
+                          className={`mt-6 block h-px w-24 bg-gradient-to-r from-union-electric to-transparent opacity-70 shadow-glow ${
+                            isRight ? "md:ml-auto md:bg-gradient-to-l" : ""
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
         </motion.div>
       </div>
     </AnimatedSection>
